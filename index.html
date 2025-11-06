@@ -1,0 +1,597 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ASAMAR - Un Campo de Oportunidades</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            line-height: 1.6;
+            color: #333;
+        }
+
+        /* Header */
+        header {
+            background: linear-gradient(135deg, #2c5f2d 0%, #4a8c4b 100%);
+            color: white;
+            padding: 1rem 0;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+        }
+
+        nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: bold;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .logo-subtitle {
+            font-size: 0.8rem;
+            font-weight: normal;
+            color: #ffd700;
+        }
+
+        nav ul {
+            list-style: none;
+            display: flex;
+            gap: 2rem;
+        }
+
+        nav a {
+            color: white;
+            text-decoration: none;
+            transition: color 0.3s;
+            font-weight: 500;
+        }
+
+        nav a:hover {
+            color: #ffd700;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, rgba(44, 95, 45, 0.9), rgba(74, 140, 75, 0.9)), 
+                        url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 600"><rect fill="%234a8c4b" width="1200" height="600"/><path fill="%232c5f2d" opacity="0.3" d="M0,300 Q300,100 600,300 T1200,300 L1200,600 L0,600 Z"/></svg>');
+            background-size: cover;
+            background-position: center;
+            height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: white;
+            padding: 2rem;
+            margin-top: 60px;
+        }
+
+        .hero-content {
+            max-width: 800px;
+            animation: fadeInUp 1s ease-out;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+        }
+
+        .hero-subtitle {
+            font-size: 1.5rem;
+            color: #ffd700;
+            margin-bottom: 2rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            margin-bottom: 2rem;
+            line-height: 1.8;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 1rem 2.5rem;
+            background: #ffd700;
+            color: #2c5f2d;
+            text-decoration: none;
+            border-radius: 50px;
+            font-weight: bold;
+            transition: all 0.3s;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+        }
+
+        .btn:hover {
+            background: #ffed4e;
+            transform: translateY(-3px);
+            box-shadow: 0 6px 20px rgba(255, 215, 0, 0.4);
+        }
+
+        /* Sections */
+        section {
+            padding: 5rem 2rem;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .section-title {
+            text-align: center;
+            font-size: 2.5rem;
+            color: #2c5f2d;
+            margin-bottom: 3rem;
+            position: relative;
+            padding-bottom: 1rem;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 100px;
+            height: 4px;
+            background: #ffd700;
+            border-radius: 2px;
+        }
+
+        /* About Section */
+        .about-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .about-card {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+            transition: transform 0.3s;
+        }
+
+        .about-card:hover {
+            transform: translateY(-10px);
+        }
+
+        .about-card h3 {
+            color: #2c5f2d;
+            margin-bottom: 1rem;
+            font-size: 1.5rem;
+        }
+
+        /* Values Section */
+        #valores {
+            background: linear-gradient(135deg, #f5f9f5 0%, #e8f5e9 100%);
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+
+        .value-item {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 10px;
+            text-align: center;
+            box-shadow: 0 3px 10px rgba(0,0,0,0.1);
+            transition: all 0.3s;
+        }
+
+        .value-item:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(44, 95, 45, 0.2);
+        }
+
+        .value-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-item h3 {
+            color: #2c5f2d;
+            margin-bottom: 0.5rem;
+        }
+
+        /* Products Section */
+        .products-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+
+        .product-category {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .product-category h3 {
+            color: #2c5f2d;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+            border-bottom: 3px solid #ffd700;
+            padding-bottom: 0.5rem;
+        }
+
+        .product-category ul {
+            list-style: none;
+        }
+
+        .product-category li {
+            padding: 0.5rem 0;
+            padding-left: 1.5rem;
+            position: relative;
+        }
+
+        .product-category li::before {
+            content: '🌾';
+            position: absolute;
+            left: 0;
+        }
+
+        /* Stats Section */
+        .stats {
+            background: linear-gradient(135deg, #2c5f2d 0%, #4a8c4b 100%);
+            color: white;
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 3rem;
+            max-width: 1200px;
+            margin: 2rem auto 0;
+        }
+
+        .stat-item {
+            animation: fadeIn 1s ease-out;
+        }
+
+        .stat-number {
+            font-size: 3rem;
+            font-weight: bold;
+            color: #ffd700;
+            margin-bottom: 0.5rem;
+        }
+
+        .stat-label {
+            font-size: 1.1rem;
+        }
+
+        /* Contact Section */
+        #contacto {
+            background: linear-gradient(135deg, #f5f9f5 0%, #e8f5e9 100%);
+        }
+
+        .contact-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+
+        .contact-info {
+            background: white;
+            padding: 2rem;
+            border-radius: 15px;
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .contact-info h3 {
+            color: #2c5f2d;
+            margin-bottom: 1.5rem;
+            font-size: 1.5rem;
+        }
+
+        .contact-item {
+            display: flex;
+            align-items: start;
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .contact-icon {
+            font-size: 1.5rem;
+            color: #ffd700;
+            background: #2c5f2d;
+            width: 40px;
+            height: 40px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            border-radius: 50%;
+        }
+
+        /* Footer */
+        footer {
+            background: #2c5f2d;
+            color: white;
+            text-align: center;
+            padding: 2rem;
+        }
+
+        footer p {
+            margin-bottom: 0.5rem;
+        }
+
+        /* Animations */
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        @keyframes fadeIn {
+            from {
+                opacity: 0;
+            }
+            to {
+                opacity: 1;
+            }
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            nav ul {
+                display: none;
+            }
+
+            .hero h1 {
+                font-size: 2rem;
+            }
+
+            .hero-subtitle {
+                font-size: 1.2rem;
+            }
+
+            .section-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <nav>
+            <div class="logo">
+                ASAMAR
+                <div class="logo-subtitle">Un campo de oportunidades</div>
+            </div>
+            <ul>
+                <li><a href="#inicio">Inicio</a></li>
+                <li><a href="#nosotros">Nosotros</a></li>
+                <li><a href="#valores">Valores</a></li>
+                <li><a href="#productos">Productos</a></li>
+                <li><a href="#contacto">Contacto</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <section id="inicio" class="hero">
+        <div class="hero-content">
+            <h1>ASAMAR</h1>
+            <p class="hero-subtitle">Asociación Agropecuaria Mar Caribe</p>
+            <p>Cultivamos la tierra y comercializamos productos agropecuarios de calidad para fortalecer el desarrollo del sector en la región Caribe</p>
+            <a href="#contacto" class="btn">Contáctanos</a>
+        </div>
+    </section>
+
+    <section id="nosotros">
+        <h2 class="section-title">Acerca de Nosotros</h2>
+        <div class="about-content">
+            <div class="about-card">
+                <h3>¿Quiénes Somos?</h3>
+                <p>La Asociación Agropecuaria Mar Caribe, ASAMAR, agremia a los Productores Agropecuarios de la Región Caribe bajo el modelo de Emprendimiento Social y Producción de Economía Colaborativa.</p>
+            </div>
+            <div class="about-card">
+                <h3>Nuestra Misión</h3>
+                <p>Somos una Asociación comprometida con el desarrollo del sector agropecuario, buscamos fortalecer a los productores de la región caribe mediante proyectos innovadores en la producción, transformación y comercialización de productos del campo.</p>
+            </div>
+            <div class="about-card">
+                <h3>Nuestra Visión</h3>
+                <p>Asamar será reconocida a nivel nacional como una organización capaz de liderar procesos orientados a favorecer a los productores agropecuarios, destacada por ser una entidad resiliente y con alto sentido del desarrollo sostenible.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="valores">
+        <h2 class="section-title">Nuestros Valores</h2>
+        <div class="values-grid">
+            <div class="value-item">
+                <div class="value-icon">💡</div>
+                <h3>Innovación</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🤝</div>
+                <h3>Solidaridad</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">👥</div>
+                <h3>Trabajo en Equipo</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">✨</div>
+                <h3>Confianza</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">🔗</div>
+                <h3>Colaboración</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">❤️</div>
+                <h3>Compromiso Social</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">⚖️</div>
+                <h3>Responsabilidad</h3>
+            </div>
+            <div class="value-item">
+                <div class="value-icon">⭐</div>
+                <h3>Calidad</h3>
+            </div>
+        </div>
+    </section>
+
+    <div class="stats">
+        <h2 style="margin-bottom: 1rem;">Experiencia en Compras Públicas</h2>
+        <p>Proveedores certificados de alimentos para programas del ICBF</p>
+        <div class="stats-grid">
+            <div class="stat-item">
+                <div class="stat-number">$2.5B+</div>
+                <div class="stat-label">En contratos ejecutados</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">15+</div>
+                <div class="stat-label">Operadores aliados</div>
+            </div>
+            <div class="stat-item">
+                <div class="stat-number">2020</div>
+                <div class="stat-label">Ley 2046 - Compras Públicas Locales</div>
+            </div>
+        </div>
+    </div>
+
+    <section id="productos">
+        <h2 class="section-title">Nuestros Productos</h2>
+        <div class="products-grid">
+            <div class="product-category">
+                <h3>🥬 Vegetales y Verduras</h3>
+                <ul>
+                    <li>Ahuyama</li>
+                    <li>Apio</li>
+                    <li>Cebollín</li>
+                    <li>Cilantro</li>
+                    <li>Habichuela</li>
+                    <li>Pimiento Rojo y Verde</li>
+                    <li>Pepino</li>
+                    <li>Yuca</li>
+                    <li>Ñame</li>
+                </ul>
+            </div>
+            <div class="product-category">
+                <h3>🍌 Frutas</h3>
+                <ul>
+                    <li>Banano</li>
+                    <li>Guayaba</li>
+                    <li>Guineo Verde</li>
+                    <li>Limón</li>
+                    <li>Mango</li>
+                    <li>Naranja</li>
+                    <li>Patilla</li>
+                    <li>Piña</li>
+                    <li>Papaya</li>
+                    <li>Plátano Verde y Maduro</li>
+                    <li>Maíz Tierno</li>
+                </ul>
+            </div>
+            <div class="product-category">
+                <h3>🥩 Productos Pecuarios</h3>
+                <ul>
+                    <li>Huevos</li>
+                    <li>Carnes de Res</li>
+                    <li>Pollo</li>
+                    <li>Hígado</li>
+                    <li>Cerdo</li>
+                    <li>Queso</li>
+                    <li>Leche</li>
+                </ul>
+            </div>
+        </div>
+    </section>
+
+    <section id="contacto">
+        <h2 class="section-title">Contáctanos</h2>
+        <div class="contact-content">
+            <div class="contact-info">
+                <h3>Información de Contacto</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">📍</div>
+                    <div>
+                        <strong>Dirección:</strong><br>
+                        Calle 4 N° 13-52<br>
+                        Barrio Buena Esperanza<br>
+                        Santo Tomás, Atlántico
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📧</div>
+                    <div>
+                        <strong>Email:</strong><br>
+                        asamarcontrataciones@gmail.com
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📱</div>
+                    <div>
+                        <strong>Teléfonos:</strong><br>
+                        300 802 2147<br>
+                        310 279 1126
+                    </div>
+                </div>
+            </div>
+            <div class="contact-info">
+                <h3>Información Legal</h3>
+                <div class="contact-item">
+                    <div class="contact-icon">🏢</div>
+                    <div>
+                        <strong>NIT:</strong><br>
+                        901.197.612-1
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">📋</div>
+                    <div>
+                        <strong>Registro Cámara de Comercio:</strong><br>
+                        N° 16.736
+                    </div>
+                </div>
+                <div class="contact-item">
+                    <div class="contact-icon">✅</div>
+                    <div>
+                        <strong>Certificaciones:</strong><br>
+                        • Registro Pequeños Productores<br>
+                        • Compras Públicas Locales<br>
+                        • Ley 2046 de 2020
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <footer>
+        <p>&copy; 2025 ASAMAR - Asociación Agropecuaria Mar Caribe</p>
+        <p>NIT: 901.197.612-1</p>
+        <p>Un campo de oportunidades</p>
+    </footer>
+</body>
+</html>
